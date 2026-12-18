@@ -10,7 +10,6 @@ Stepper motor(stepsPerRevolution, 8, 10, 9, 11);
 void setup(){
   motor.setSpeed(10); //RPM
   Serial.begin(115200);
-  
 }
 
 void loop(){
@@ -19,7 +18,6 @@ void loop(){
   Serial.println("axis x");
   Serial.println(xValue);
 
-  //float angle = xValue * 30.0 / 1021.0;
   //Serial.println(angle);
 
   if(xValue > 600 ){
