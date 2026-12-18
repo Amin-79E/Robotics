@@ -6,7 +6,6 @@ Stepper motor(stepsPerRevolution, 8, 10, 9, 11);
 #define VRX_PIN A0
 
 
-
 void setup(){
   motor.setSpeed(10); //RPM
   Serial.begin(115200);
