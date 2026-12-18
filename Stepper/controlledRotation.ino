@@ -5,8 +5,6 @@ const int stepsPerRevolution = 1;
 Stepper motor(stepsPerRevolution, 8, 10, 9, 11);
 #define VRX_PIN A0
 
-
-
 void setup(){
   motor.setSpeed(10); //RPM
   Serial.begin(115200);
@@ -17,8 +15,6 @@ void loop(){
   int xValue = analogRead(VRX_PIN);
   Serial.println("axis x");
   Serial.println(xValue);
-
-  //Serial.println(angle);
 
   if(xValue > 600 ){
     motor.step(stepsPerRevolution);
