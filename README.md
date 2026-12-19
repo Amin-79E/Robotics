@@ -8,8 +8,6 @@ A collection of the code I write while learning robotics and embedded programmin
 ## Hardware
 
 - Arduino UNO R3 RFID learning suite (starter kit)
-- Included modules: I2C 1602 LCD, RFID reader with keychain and card, DS1302 clock, 4x4 keypad, 8x8 dot matrix, temperature and humidity module, water level sensor, sound sensor, relay, servo, stepper motor with driver, joystick, infrared receiver and remote
-
 
 ## Software
 
