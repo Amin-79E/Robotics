@@ -2,7 +2,7 @@ int DISTANCE;
 int LED = 13;
 int TrigPin = 9;
 int EchoPin = 10;
-int THRESHOLD = 10;  // placeholder in cm: replace with your own measured value
+int THRESHOLD = 20;  
 
 void setup() {
   Serial.begin(9600);
@@ -19,17 +19,16 @@ void loop() {
   delayMicroseconds(10);
   digitalWrite(TrigPin, LOW);
 
-  // time the echo and convert to cm
   long duration = pulseIn(EchoPin, HIGH, 30000);
   DISTANCE = duration * 0.034 / 2;
 
   Serial.println(DISTANCE);
 
   if (DISTANCE > 0 && DISTANCE < THRESHOLD) {
-    digitalWrite(LED, HIGH);   // water is close to the sensor: level high
+    digitalWrite(LED, HIGH);
   } else {
     digitalWrite(LED, LOW);
   }
 
-  delay(500);
+  delay(100);
 }
