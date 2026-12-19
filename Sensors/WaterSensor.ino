@@ -13,7 +13,7 @@ void loop() {
 
   Serial.println(WATER);
 
-  if(FLAME < 200){
+  if(WATER > 200){
     digitalWrite(LED, HIGH);
   }
   else{
