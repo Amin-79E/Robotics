@@ -1,4 +1,4 @@
-int WTER;
+int WATER;
 int LED= 13;
 int SensorPin = A0;
 
