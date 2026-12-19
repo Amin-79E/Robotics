@@ -1,10 +1,25 @@
+int WTER;
+int LED= 13;
+int SensorPin = A0;
 
 void setup() {
-  Serial.begin(9600);
+   Serial.begin(9600);
+   pinMode(13, OUTPUT);
+
 }
 
 void loop() {
-  int value = analogRead(A0);
-  Serial.println(value);
+  WATER = analogRead(SensorPin);
+
+  Serial.println(WATER);
+
+  if(FLAME < 200){
+    digitalWrite(LED, HIGH);
+  }
+  else{
+    digitalWrite(LED, LOW);
+  }
+
   delay(500);
+
 }
