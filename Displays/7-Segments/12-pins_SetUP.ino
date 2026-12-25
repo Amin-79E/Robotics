@@ -1,8 +1,3 @@
-// 4-digit common-anode 7-segment counter, 0001 to 9999
-// Segments a-g: pins 2-8 (LOW = segment ON)
-// Decimal point: pin 9 (unused)
-// Digit anodes 1-4: pins 10-13 via PNP transistors (LOW = digit ON)
-
 const uint8_t SEG_PINS[7]    = {2, 3, 4, 5, 6, 7, 8};   // a..g
 const uint8_t DIGIT_PINS[4]  = {10, 11, 12, 13};        // leftmost..rightmost
 const uint8_t DIGIT_PATTERNS[10] = {
@@ -21,12 +16,10 @@ uint8_t digitAt(uint16_t n, uint8_t pos) {
 }
 
 void showDigit(uint8_t pos, uint8_t value) {
-  // Turn all digits off
   for (uint8_t i = 0; i < 4; i++) {
     digitalWrite(DIGIT_PINS[i], HIGH);
   }
 
-  // Set segments (common anode: bit set = segment ON = LOW)
   uint8_t pattern = DIGIT_PATTERNS[value];
   for (uint8_t i = 0; i < 7; i++) {
     digitalWrite(SEG_PINS[i], (pattern >> i) & 1 ? LOW : HIGH);
