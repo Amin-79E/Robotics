@@ -25,7 +25,6 @@ void showDigit(uint8_t pos, uint8_t value) {
     digitalWrite(SEG_PINS[i], (pattern >> i) & 1 ? LOW : HIGH);
   }
 
-  // Enable this digit
   digitalWrite(DIGIT_PINS[pos], LOW);
   delay(DIGIT_ON_MS);
   digitalWrite(DIGIT_PINS[pos], HIGH);
